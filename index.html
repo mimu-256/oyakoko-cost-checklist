@@ -11,14 +11,14 @@ h1{font-size:24px;margin:0 0 8px}
 p{color:#555;margin:0 0 20px}
 .summary{font-size:18px;color:#222}
 table{width:100%;min-width:760px;border-collapse:collapse}
-th,td{padding:10px;border:1px solid #bbb;text-align:left;vertical-align:top}
+th,td{padding:8px 10px;border:1px solid #bbb;text-align:left;vertical-align:middle}
 th{background:#f5f5f5}
 th:first-child,td:first-child{width:10em}
-ul{margin:0;padding-left:1.25em}
-li+li{margin-top:4px}
 .scroll{overflow-x:auto}
-.inputs{display:grid;gap:7px}
-input{box-sizing:border-box;width:100%;min-height:34px;padding:5px 7px;border:1px solid #999;border-radius:0;font:inherit}
+td.entry{padding:0}
+input{box-sizing:border-box;width:100%;min-height:42px;padding:8px 10px;border:0;border-radius:0;font:inherit;background:#fff}
+input:focus{outline:2px solid #245da8;outline-offset:-2px}
+tr.group-start td{border-top:2px solid #777}
 th:last-child,td:last-child{width:16em}
 .note{margin-top:16px;font-size:14px}
 @media(max-width:600px){body{margin:10px}th,td{padding:8px}th:first-child,td:first-child{width:7em}}
@@ -29,16 +29,37 @@ th:last-child,td:last-child{width:16em}
 <h1>原価計算の不足項目</h1>
 <p class="summary">現在、8商品に未確認項目があります。</p>
 <div class="scroll"><table>
-<thead><tr><th>商品</th><th>確認するもの</th><th>入力</th></tr></thead>
+<thead><tr><th>商品</th><th>不足している項目</th><th>入力</th></tr></thead>
 <tbody>
-<tr><td>鰻</td><td><ul><li>仕込みの完成量</li><li>鰻の購入量</li><li>鰻のタレの購入量・価格・税区分</li></ul></td><td><div class="inputs"><input aria-label="鰻 仕込みの完成量"><input aria-label="鰻の購入量"><input aria-label="鰻のタレ"></div></td></tr>
-<tr><td>肉そぼろ卵黄</td><td><ul><li>肉そぼろの材料原価</li></ul></td><td><div class="inputs"><input aria-label="肉そぼろの材料原価"></div></td></tr>
-<tr><td>豚の生姜焼き</td><td><ul><li>仕込みの完成量</li><li>豚小間切れ肉の購入量・価格・税区分</li><li>塩こしょうの購入量・価格・税区分</li><li>おろし生姜の購入量・価格・税区分</li><li>おろしにんにくの購入量・価格・税区分</li><li>刻み生姜の購入量・価格・税区分</li><li>サラダ油の使用量・購入量・価格・税区分</li></ul></td><td><div class="inputs"><input aria-label="生姜焼き 仕込みの完成量"><input aria-label="豚小間切れ肉"><input aria-label="塩こしょう"><input aria-label="おろし生姜"><input aria-label="おろしにんにく"><input aria-label="刻み生姜"><input aria-label="サラダ油"></div></td></tr>
-<tr><td>豚キムチ</td><td><ul><li>豚肉の購入量・価格・税区分</li><li>塩こしょうの使用量・購入量・価格・税区分</li><li>薄力粉の使用量・購入量</li><li>キムチの使用量・購入量・価格・税区分</li><li>刻みにんにく、おろし生姜、ごま油、めんつゆの使用量・購入量・価格・税区分</li></ul></td><td><div class="inputs"><input aria-label="豚キムチ 豚肉"><input aria-label="豚キムチ 塩こしょう"><input aria-label="豚キムチ 薄力粉"><input aria-label="豚キムチ キムチ"><input aria-label="豚キムチ その他調味料"></div></td></tr>
-<tr><td>肉そぼろ</td><td><ul><li>鶏肉の購入量・価格・税区分</li><li>オイスターソースの購入量</li><li>おろし生姜の購入量・価格・税区分</li></ul></td><td><div class="inputs"><input aria-label="肉そぼろ 鶏肉"><input aria-label="肉そぼろ オイスターソース"><input aria-label="肉そぼろ おろし生姜"></div></td></tr>
-<tr><td>梅かつお</td><td><ul><li>仕込みの完成量</li><li>梅かつおの購入量</li></ul></td><td><div class="inputs"><input aria-label="梅かつお 仕込みの完成量"><input aria-label="梅かつおの購入量"></div></td></tr>
-<tr><td>おかか</td><td><ul><li>仕込みの完成量</li></ul></td><td><div class="inputs"><input aria-label="おかか 仕込みの完成量"></div></td></tr>
-<tr><td>高菜</td><td><ul><li>仕込みの完成量</li><li>ごま油の購入量・価格・税区分</li><li>一味唐辛子の購入量・価格・税区分</li><li>ほんだしの購入量・価格・税区分</li></ul></td><td><div class="inputs"><input aria-label="高菜 仕込みの完成量"><input aria-label="高菜 ごま油"><input aria-label="高菜 一味唐辛子"><input aria-label="高菜 ほんだし"></div></td></tr>
+<tr class="group-start"><td rowspan="3">鰻</td><td>仕込みの完成量</td><td class="entry"><input aria-label="鰻 仕込みの完成量" placeholder="例：1,000g"></td></tr>
+<tr><td>鰻の購入量</td><td class="entry"><input aria-label="鰻の購入量" placeholder="例：1.5パック"></td></tr>
+<tr><td>鰻のタレの購入量・価格・税区分</td><td class="entry"><input aria-label="鰻のタレ" placeholder="例：200g・298円・税抜"></td></tr>
+<tr class="group-start"><td>肉そぼろ卵黄</td><td>肉そぼろの材料原価</td><td class="entry"><input aria-label="肉そぼろの材料原価" placeholder="例：20.5円／g"></td></tr>
+<tr class="group-start"><td rowspan="7">豚の生姜焼き</td><td>仕込みの完成量</td><td class="entry"><input aria-label="生姜焼き 仕込みの完成量" placeholder="例：900g"></td></tr>
+<tr><td>豚小間切れ肉の購入量・価格・税区分</td><td class="entry"><input aria-label="豚小間切れ肉" placeholder="例：500g・598円・税抜"></td></tr>
+<tr><td>塩こしょうの購入量・価格・税区分</td><td class="entry"><input aria-label="塩こしょう" placeholder="例：100g・198円・税抜"></td></tr>
+<tr><td>おろし生姜の購入量・価格・税区分</td><td class="entry"><input aria-label="おろし生姜" placeholder="例：40g・128円・税抜"></td></tr>
+<tr><td>おろしにんにくの購入量・価格・税区分</td><td class="entry"><input aria-label="おろしにんにく" placeholder="例：40g・128円・税抜"></td></tr>
+<tr><td>刻み生姜の購入量・価格・税区分</td><td class="entry"><input aria-label="刻み生姜" placeholder="例：100g・198円・税抜"></td></tr>
+<tr><td>サラダ油の使用量・購入量・価格・税区分</td><td class="entry"><input aria-label="サラダ油" placeholder="例：10g・1,000g・398円・税抜"></td></tr>
+<tr class="group-start"><td rowspan="8">豚キムチ</td><td>豚肉の購入量・価格・税区分</td><td class="entry"><input aria-label="豚キムチ 豚肉" placeholder="例：500g・598円・税抜"></td></tr>
+<tr><td>塩こしょうの使用量・購入量・価格・税区分</td><td class="entry"><input aria-label="豚キムチ 塩こしょう" placeholder="例：2g・100g・198円・税抜"></td></tr>
+<tr><td>薄力粉の使用量・購入量</td><td class="entry"><input aria-label="豚キムチ 薄力粉" placeholder="例：20g・1,000g"></td></tr>
+<tr><td>キムチの使用量・購入量・価格・税区分</td><td class="entry"><input aria-label="豚キムチ キムチ" placeholder="例：300g・500g・398円・税抜"></td></tr>
+<tr><td>刻みにんにくの使用量・購入量・価格・税区分</td><td class="entry"><input aria-label="豚キムチ 刻みにんにく" placeholder="例：10g・100g・198円・税抜"></td></tr>
+<tr><td>おろし生姜の使用量・購入量・価格・税区分</td><td class="entry"><input aria-label="豚キムチ おろし生姜" placeholder="例：10g・40g・128円・税抜"></td></tr>
+<tr><td>ごま油の使用量・購入量・価格・税区分</td><td class="entry"><input aria-label="豚キムチ ごま油" placeholder="例：15g・400g・498円・税抜"></td></tr>
+<tr><td>めんつゆの使用量・購入量・価格・税区分</td><td class="entry"><input aria-label="豚キムチ めんつゆ" placeholder="例：30g・1,000g・298円・税抜"></td></tr>
+<tr class="group-start"><td rowspan="3">肉そぼろ</td><td>鶏肉の購入量・価格・税区分</td><td class="entry"><input aria-label="肉そぼろ 鶏肉" placeholder="例：1,000g・980円・税抜"></td></tr>
+<tr><td>オイスターソースの購入量</td><td class="entry"><input aria-label="肉そぼろ オイスターソース" placeholder="例：250g"></td></tr>
+<tr><td>おろし生姜の購入量・価格・税区分</td><td class="entry"><input aria-label="肉そぼろ おろし生姜" placeholder="例：40g・128円・税抜"></td></tr>
+<tr class="group-start"><td rowspan="2">梅かつお</td><td>仕込みの完成量</td><td class="entry"><input aria-label="梅かつお 仕込みの完成量" placeholder="例：500g"></td></tr>
+<tr><td>梅かつおの購入量</td><td class="entry"><input aria-label="梅かつおの購入量" placeholder="例：300g"></td></tr>
+<tr class="group-start"><td>おかか</td><td>仕込みの完成量</td><td class="entry"><input aria-label="おかか 仕込みの完成量" placeholder="例：400g"></td></tr>
+<tr class="group-start"><td rowspan="4">高菜</td><td>仕込みの完成量</td><td class="entry"><input aria-label="高菜 仕込みの完成量" placeholder="例：600g"></td></tr>
+<tr><td>ごま油の購入量・価格・税区分</td><td class="entry"><input aria-label="高菜 ごま油" placeholder="例：400g・498円・税抜"></td></tr>
+<tr><td>一味唐辛子の購入量・価格・税区分</td><td class="entry"><input aria-label="高菜 一味唐辛子" placeholder="例：15g・198円・税抜"></td></tr>
+<tr><td>ほんだしの購入量・価格・税区分</td><td class="entry"><input aria-label="高菜 ほんだし" placeholder="例：60g・248円・税抜"></td></tr>
 </tbody>
 </table></div>
 <p class="note">この画面は見た目の確認用です。入力・保存・共有機能はまだありません。</p>
