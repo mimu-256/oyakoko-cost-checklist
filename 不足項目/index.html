@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>原価計算の不足項目</title>
+<style>
+body{margin:16px;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",sans-serif;color:#222}
+main{max-width:1100px;margin:auto}
+h1{font-size:24px;margin:0 0 8px}
+p{color:#555;margin:0 0 20px}
+.summary{font-size:18px;color:#222}
+table{width:100%;min-width:980px;border-collapse:collapse}
+th,td{padding:8px 10px;border:1px solid #bbb;text-align:left;vertical-align:middle}
+th{background:#f5f5f5}
+th:first-child,td:first-child{width:10em}
+.scroll{overflow-x:auto}
+td.entry{padding:6px;background:#fafafa}
+input,select{box-sizing:border-box;width:100%;min-height:42px;padding:8px;border:1px solid #777;border-radius:0;font:inherit;background:#fffdf2}
+input:focus,select:focus{outline:2px solid #245da8;outline-offset:-2px}
+button{font:inherit;padding:9px 14px;border:1px solid #777;border-radius:0;background:#fff;cursor:pointer}
+.amount{display:grid;grid-template-columns:1fr auto;align-items:center}
+.amount span{padding-right:8px;color:#555;white-space:nowrap}
+.dash{text-align:center;color:#999}
+tr.group-start td{border-top:2px solid #777}
+.number{width:9em}.tax{width:8em}
+.note{margin-top:16px;font-size:14px}
+@media(max-width:600px){body{margin:10px}th,td{padding:8px}th:first-child,td:first-child{width:7em}}
+</style>
+</head>
+<body>
+<main>
+<h1>原価計算の不足項目</h1>
+<p class="summary">現在、6商品に未確認項目があります。</p>
+<p><button id="saveShared" type="button">共有データベースに保存</button> <button id="loadShared" type="button">共有データを再読み込み</button></p>
+<div class="scroll"><table>
+<thead><tr><th>商品</th><th>材料・項目</th><th class="number">使用量／完成量</th><th class="number">購入量</th><th class="number">価格（円）</th><th class="tax">税区分</th></tr></thead>
+<tbody>
+<tr class="group-start"><td rowspan="3">鰻</td><td>仕込みの完成量</td><td class="entry"><label class="amount"><input type="number" aria-label="鰻 仕込みの完成量"><span>g</span></label></td><td class="dash">―</td><td class="dash">―</td><td class="dash">―</td></tr>
+<tr><td>鰻</td><td class="dash">―</td><td class="entry"><label class="amount"><input type="number" step="0.1" aria-label="鰻の購入量"><span>匹</span></label></td><td class="entry"><input type="number" value="1780" aria-label="鰻の価格"></td><td class="entry"><select aria-label="鰻の税区分"><option>未確認</option><option selected>税抜</option><option>税込</option></select></td></tr>
+<tr><td>鰻のタレ</td><td class="dash">―</td><td class="entry"><label class="amount"><input type="number" aria-label="鰻のタレの購入量"><span>g</span></label></td><td class="entry"><input type="number" aria-label="鰻のタレの価格"></td><td class="entry"><select aria-label="鰻のタレの税区分"><option selected>未確認</option><option>税抜</option><option>税込</option></select></td></tr>
+
+<tr class="group-start"><td rowspan="7">豚の生姜焼き</td><td>仕込みの完成量</td><td class="entry"><label class="amount"><input type="number" aria-label="生姜焼き 仕込みの完成量"><span>g</span></label></td><td class="dash">―</td><td class="dash">―</td><td class="dash">―</td></tr>
+<tr><td>豚小間切れ肉</td><td class="dash">―</td><td class="entry"><label class="amount"><input type="number" value="100" readonly aria-label="豚小間切れ肉の購入量"><span>g</span></label></td><td class="entry"><input type="number" aria-label="豚小間切れ肉の価格"></td><td class="entry"><select aria-label="豚小間切れ肉の税区分"><option selected>未確認</option><option>税抜</option><option>税込</option></select></td></tr>
+<tr><td>塩こしょう</td><td class="dash">―</td><td class="entry"><label class="amount"><input type="number" aria-label="生姜焼き 塩こしょうの購入量"><span>g</span></label></td><td class="entry"><input type="number" aria-label="生姜焼き 塩こしょうの価格"></td><td class="entry"><select aria-label="生姜焼き 塩こしょうの税区分"><option selected>未確認</option><option>税抜</option><option>税込</option></select></td></tr>
+<tr><td>おろし生姜</td><td class="dash">―</td><td class="entry"><label class="amount"><input type="number" aria-label="生姜焼き おろし生姜の購入量"><span>g</span></label></td><td class="entry"><input type="number" aria-label="生姜焼き おろし生姜の価格"></td><td class="entry"><select aria-label="生姜焼き おろし生姜の税区分"><option selected>未確認</option><option>税抜</option><option>税込</option></select></td></tr>
+<tr><td>おろしにんにく</td><td class="dash">―</td><td class="entry"><label class="amount"><input type="number" aria-label="生姜焼き おろしにんにくの購入量"><span>g</span></label></td><td class="entry"><input type="number" aria-label="生姜焼き おろしにんにくの価格"></td><td class="entry"><select aria-label="生姜焼き おろしにんにくの税区分"><option selected>未確認</option><option>税抜</option><option>税込</option></select></td></tr>
+<tr><td>刻み生姜</td><td class="dash">―</td><td class="entry"><label class="amount"><input type="number" aria-label="生姜焼き 刻み生姜の購入量"><span>g</span></label></td><td class="entry"><input type="number" aria-label="生姜焼き 刻み生姜の価格"></td><td class="entry"><select aria-label="生姜焼き 刻み生姜の税区分"><option selected>未確認</option><option>税抜</option><option>税込</option></select></td></tr>
+<tr><td>サラダ油</td><td class="entry"><label class="amount"><input type="number" aria-label="生姜焼き サラダ油の使用量"><span>g</span></label></td><td class="entry"><label class="amount"><input type="number" aria-label="サラダ油の購入量"><span>g</span></label></td><td class="entry"><input type="number" aria-label="サラダ油の価格"></td><td class="entry"><select aria-label="サラダ油の税区分"><option selected>未確認</option><option>税抜</option><option>税込</option></select></td></tr>
+
+<tr class="group-start"><td rowspan="6">豚キムチ</td><td>塩こしょう</td><td class="entry"><label class="amount"><input type="number" aria-label="豚キムチ 塩こしょうの使用量"><span>g</span></label></td><td class="dash">―</td><td class="dash">―</td><td class="dash">―</td></tr>
+<tr><td>薄力粉</td><td class="dash">―</td><td class="entry"><label class="amount"><input type="number" aria-label="薄力粉の購入量"><span>g</span></label></td><td class="entry"><input type="number" value="165" aria-label="薄力粉の価格"></td><td class="entry"><select aria-label="薄力粉の税区分"><option>未確認</option><option selected>税抜</option><option>税込</option></select></td></tr>
+<tr><td>キムチ</td><td class="dash">―</td><td class="entry"><label class="amount"><input type="number" aria-label="キムチの購入量"><span>g</span></label></td><td class="entry"><input type="number" aria-label="キムチの価格"></td><td class="entry"><select aria-label="キムチの税区分"><option selected>未確認</option><option>税抜</option><option>税込</option></select></td></tr>
+<tr><td>刻みにんにく</td><td class="dash">―</td><td class="entry"><label class="amount"><input type="number" aria-label="刻みにんにくの購入量"><span>g</span></label></td><td class="entry"><input type="number" aria-label="刻みにんにくの価格"></td><td class="entry"><select aria-label="刻みにんにくの税区分"><option selected>未確認</option><option>税抜</option><option>税込</option></select></td></tr>
+<tr><td>ごま油</td><td class="dash">―</td><td class="entry"><label class="amount"><input type="number" aria-label="豚キムチ ごま油の購入量"><span>g</span></label></td><td class="entry"><input type="number" aria-label="豚キムチ ごま油の価格"></td><td class="entry"><select aria-label="豚キムチ ごま油の税区分"><option selected>未確認</option><option>税抜</option><option>税込</option></select></td></tr>
+<tr><td>めんつゆ</td><td class="dash">―</td><td class="entry"><label class="amount"><input type="number" aria-label="めんつゆの購入量"><span>g</span></label></td><td class="entry"><input type="number" aria-label="めんつゆの価格"></td><td class="entry"><select aria-label="めんつゆの税区分"><option selected>未確認</option><option>税抜</option><option>税込</option></select></td></tr>
+
+<tr class="group-start"><td>肉そぼろ</td><td>鶏肉</td><td class="dash">―</td><td class="entry"><label class="amount"><input type="number" value="100" readonly aria-label="肉そぼろ 鶏肉の購入量"><span>g</span></label></td><td class="entry"><input type="number" aria-label="肉そぼろ 鶏肉の価格"></td><td class="entry"><select aria-label="肉そぼろ 鶏肉の税区分"><option selected>未確認</option><option>税抜</option><option>税込</option></select></td></tr>
+
+<tr class="group-start"><td>おかか</td><td>仕込みの完成量</td><td class="entry"><label class="amount"><input type="number" aria-label="おかか 仕込みの完成量"><span>g</span></label></td><td class="dash">―</td><td class="dash">―</td><td class="dash">―</td></tr>
+
+<tr class="group-start"><td rowspan="3">高菜</td><td>仕込みの完成量</td><td class="entry"><label class="amount"><input type="number" aria-label="高菜 仕込みの完成量"><span>g</span></label></td><td class="dash">―</td><td class="dash">―</td><td class="dash">―</td></tr>
+<tr><td>一味唐辛子</td><td class="dash">―</td><td class="entry"><label class="amount"><input type="number" aria-label="一味唐辛子の購入量"><span>g</span></label></td><td class="entry"><input type="number" aria-label="一味唐辛子の価格"></td><td class="entry"><select aria-label="一味唐辛子の税区分"><option selected>未確認</option><option>税抜</option><option>税込</option></select></td></tr>
+<tr><td>ほんだし</td><td class="dash">―</td><td class="entry"><label class="amount"><input type="number" aria-label="ほんだしの購入量"><span>g</span></label></td><td class="entry"><input type="number" aria-label="ほんだしの価格"></td><td class="entry"><select aria-label="ほんだしの税区分"><option selected>未確認</option><option>税抜</option><option>税込</option></select></td></tr>
+</tbody>
+</table></div>
+<p id="status" class="note" role="status">入力中はこの端末にも保存されます。保存ボタンを押すとスタッフ全員へ反映されます。</p>
+</main>
+<script>
+document.querySelectorAll('select').forEach(select=>select.value='税抜');
+const storageKey='oyakoko-cost-sheet-v2';
+const keyByLabel={'鰻 仕込みの完成量':'r0y','鰻の購入量':'i9q','鰻の価格':'i9p','鰻の税区分':'i9t','鰻のタレの購入量':'i10q','鰻のタレの価格':'i10p','鰻のタレの税区分':'i10t','生姜焼き 仕込みの完成量':'r5y','豚小間切れ肉の購入量':'i13q','豚小間切れ肉の価格':'i13p','豚小間切れ肉の税区分':'i13t','生姜焼き 塩こしょうの購入量':'i24q','生姜焼き 塩こしょうの価格':'i24p','生姜焼き 塩こしょうの税区分':'i24t','生姜焼き おろし生姜の購入量':'i20q','生姜焼き おろし生姜の価格':'i20p','生姜焼き おろし生姜の税区分':'i20t','生姜焼き おろしにんにくの購入量':'i22q','生姜焼き おろしにんにくの価格':'i22p','生姜焼き おろしにんにくの税区分':'i22t','生姜焼き 刻み生姜の購入量':'i21q','生姜焼き 刻み生姜の価格':'i21p','生姜焼き 刻み生姜の税区分':'i21t','生姜焼き サラダ油の使用量':'r5m9','サラダ油の購入量':'i25q','サラダ油の価格':'i25p','サラダ油の税区分':'i25t','豚キムチ 塩こしょうの使用量':'r6m1','薄力粉の購入量':'i26q','薄力粉の価格':'i26p','薄力粉の税区分':'i26t','キムチの購入量':'i14q','キムチの価格':'i14p','キムチの税区分':'i14t','刻みにんにくの購入量':'i23q','刻みにんにくの価格':'i23p','刻みにんにくの税区分':'i23t','豚キムチ ごま油の購入量':'i27q','豚キムチ ごま油の価格':'i27p','豚キムチ ごま油の税区分':'i27t','めんつゆの購入量':'i28q','めんつゆの価格':'i28p','めんつゆの税区分':'i28t','肉そぼろ 鶏肉の購入量':'i11q','肉そぼろ 鶏肉の価格':'i11p','肉そぼろ 鶏肉の税区分':'i11t','おかか 仕込みの完成量':'r11y','高菜 仕込みの完成量':'r12y','一味唐辛子の購入量':'i34q','一味唐辛子の価格':'i34p','一味唐辛子の税区分':'i34t','ほんだしの購入量':'i35q','ほんだしの価格':'i35p','ほんだしの税区分':'i35t'};
+const taxToCode={'未確認':'unknown','税抜':'out','税込':'in'},codeToTax={unknown:'未確認',out:'税抜',in:'税込'};
+document.querySelectorAll('[aria-label]').forEach(el=>{const key=keyByLabel[el.getAttribute('aria-label')];if(key)el.dataset.key=key});
+function collect(){const data={};document.querySelectorAll('[data-key]').forEach(el=>data[el.dataset.key]=el.tagName==='SELECT'?taxToCode[el.value]:el.value);return data}
+function apply(data){for(const [key,value] of Object.entries(data||{})){const el=document.querySelector('[data-key="'+CSS.escape(key)+'"]');if(el)el.value=el.tagName==='SELECT'?(codeToTax[value]||'税抜'):value}}
+try{const local=JSON.parse(localStorage.getItem(storageKey))||{};apply(local)}catch{}
+document.querySelectorAll('[data-key]').forEach(el=>el.addEventListener('input',()=>{let local={};try{local=JSON.parse(localStorage.getItem(storageKey))||{}}catch{}localStorage.setItem(storageKey,JSON.stringify({...local,...collect()}))}));
+async function loadShared(showStatus=true){const status=document.getElementById('status');try{const response=await fetch('/api/data',{cache:'no-store'});if(!response.ok)throw 0;const json=await response.json(),data=json.data?.cost||{};if(showStatus&&!confirm('共有データで現在の入力を更新します。よろしいですか？'))return;apply(data);localStorage.setItem(storageKey,JSON.stringify(data));status.textContent='共有データを読み込みました。'+(json.updatedAt?' 更新：'+new Date(json.updatedAt).toLocaleString('ja-JP'):'')}catch{if(showStatus)status.textContent='共有データを読み込めませんでした。'}}
+async function saveShared(){const status=document.getElementById('status'),pin=prompt('スタッフ用の保存PINを入力してください',sessionStorage.getItem('oyakoko-edit-pin')||'');if(pin===null)return;status.textContent='共有データベースへ保存中…';try{const response=await fetch('/api/data',{method:'PUT',headers:{'content-type':'application/json','x-edit-pin':pin},body:JSON.stringify({section:'cost',data:collect(),merge:true})}),json=await response.json();if(!response.ok)throw new Error(json.error||'保存できませんでした');sessionStorage.setItem('oyakoko-edit-pin',pin);status.textContent='共有データベースに保存しました。'}catch(error){status.textContent=error.message||'共有データベースに保存できませんでした。'}}
+document.getElementById('saveShared').addEventListener('click',saveShared);document.getElementById('loadShared').addEventListener('click',()=>loadShared(true));if(location.protocol==='https:')loadShared(false);
+</script>
+</body>
+</html>

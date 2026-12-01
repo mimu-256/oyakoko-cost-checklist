@@ -1,68 +1,98 @@
-<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>原価計算の不足項目</title>
-<style>
-body{margin:16px;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",sans-serif;color:#222}
-main{max-width:1100px;margin:auto}
-h1{font-size:24px;margin:0 0 8px}
-p{color:#555;margin:0 0 20px}
-.summary{font-size:18px;color:#222}
-table{width:100%;min-width:760px;border-collapse:collapse}
-th,td{padding:8px 10px;border:1px solid #bbb;text-align:left;vertical-align:middle}
-th{background:#f5f5f5}
-th:first-child,td:first-child{width:10em}
-.scroll{overflow-x:auto}
-td.entry{padding:0}
-input{box-sizing:border-box;width:100%;min-height:42px;padding:8px 10px;border:0;border-radius:0;font:inherit;background:#fff}
-input:focus{outline:2px solid #245da8;outline-offset:-2px}
-tr.group-start td{border-top:2px solid #777}
-th:last-child,td:last-child{width:16em}
-.note{margin-top:16px;font-size:14px}
-@media(max-width:600px){body{margin:10px}th,td{padding:8px}th:first-child,td:first-child{width:7em}}
-</style>
-</head>
-<body>
-<main>
-<h1>原価計算の不足項目</h1>
-<p class="summary">現在、8商品に未確認項目があります。</p>
-<div class="scroll"><table>
-<thead><tr><th>商品</th><th>不足している項目</th><th>入力</th></tr></thead>
-<tbody>
-<tr class="group-start"><td rowspan="3">鰻</td><td>仕込みの完成量</td><td class="entry"><input aria-label="鰻 仕込みの完成量" placeholder="例：1,000g"></td></tr>
-<tr><td>鰻の購入量</td><td class="entry"><input aria-label="鰻の購入量" placeholder="例：1.5パック"></td></tr>
-<tr><td>鰻のタレの購入量・価格・税区分</td><td class="entry"><input aria-label="鰻のタレ" placeholder="例：200g・298円・税抜"></td></tr>
-<tr class="group-start"><td>肉そぼろ卵黄</td><td>肉そぼろの材料原価</td><td class="entry"><input aria-label="肉そぼろの材料原価" placeholder="例：20.5円／g"></td></tr>
-<tr class="group-start"><td rowspan="7">豚の生姜焼き</td><td>仕込みの完成量</td><td class="entry"><input aria-label="生姜焼き 仕込みの完成量" placeholder="例：900g"></td></tr>
-<tr><td>豚小間切れ肉の購入量・価格・税区分</td><td class="entry"><input aria-label="豚小間切れ肉" placeholder="例：500g・598円・税抜"></td></tr>
-<tr><td>塩こしょうの購入量・価格・税区分</td><td class="entry"><input aria-label="塩こしょう" placeholder="例：100g・198円・税抜"></td></tr>
-<tr><td>おろし生姜の購入量・価格・税区分</td><td class="entry"><input aria-label="おろし生姜" placeholder="例：40g・128円・税抜"></td></tr>
-<tr><td>おろしにんにくの購入量・価格・税区分</td><td class="entry"><input aria-label="おろしにんにく" placeholder="例：40g・128円・税抜"></td></tr>
-<tr><td>刻み生姜の購入量・価格・税区分</td><td class="entry"><input aria-label="刻み生姜" placeholder="例：100g・198円・税抜"></td></tr>
-<tr><td>サラダ油の使用量・購入量・価格・税区分</td><td class="entry"><input aria-label="サラダ油" placeholder="例：10g・1,000g・398円・税抜"></td></tr>
-<tr class="group-start"><td rowspan="8">豚キムチ</td><td>豚肉の購入量・価格・税区分</td><td class="entry"><input aria-label="豚キムチ 豚肉" placeholder="例：500g・598円・税抜"></td></tr>
-<tr><td>塩こしょうの使用量・購入量・価格・税区分</td><td class="entry"><input aria-label="豚キムチ 塩こしょう" placeholder="例：2g・100g・198円・税抜"></td></tr>
-<tr><td>薄力粉の使用量・購入量</td><td class="entry"><input aria-label="豚キムチ 薄力粉" placeholder="例：20g・1,000g"></td></tr>
-<tr><td>キムチの使用量・購入量・価格・税区分</td><td class="entry"><input aria-label="豚キムチ キムチ" placeholder="例：300g・500g・398円・税抜"></td></tr>
-<tr><td>刻みにんにくの使用量・購入量・価格・税区分</td><td class="entry"><input aria-label="豚キムチ 刻みにんにく" placeholder="例：10g・100g・198円・税抜"></td></tr>
-<tr><td>おろし生姜の使用量・購入量・価格・税区分</td><td class="entry"><input aria-label="豚キムチ おろし生姜" placeholder="例：10g・40g・128円・税抜"></td></tr>
-<tr><td>ごま油の使用量・購入量・価格・税区分</td><td class="entry"><input aria-label="豚キムチ ごま油" placeholder="例：15g・400g・498円・税抜"></td></tr>
-<tr><td>めんつゆの使用量・購入量・価格・税区分</td><td class="entry"><input aria-label="豚キムチ めんつゆ" placeholder="例：30g・1,000g・298円・税抜"></td></tr>
-<tr class="group-start"><td rowspan="3">肉そぼろ</td><td>鶏肉の購入量・価格・税区分</td><td class="entry"><input aria-label="肉そぼろ 鶏肉" placeholder="例：1,000g・980円・税抜"></td></tr>
-<tr><td>オイスターソースの購入量</td><td class="entry"><input aria-label="肉そぼろ オイスターソース" placeholder="例：250g"></td></tr>
-<tr><td>おろし生姜の購入量・価格・税区分</td><td class="entry"><input aria-label="肉そぼろ おろし生姜" placeholder="例：40g・128円・税抜"></td></tr>
-<tr class="group-start"><td rowspan="2">梅かつお</td><td>仕込みの完成量</td><td class="entry"><input aria-label="梅かつお 仕込みの完成量" placeholder="例：500g"></td></tr>
-<tr><td>梅かつおの購入量</td><td class="entry"><input aria-label="梅かつおの購入量" placeholder="例：300g"></td></tr>
-<tr class="group-start"><td>おかか</td><td>仕込みの完成量</td><td class="entry"><input aria-label="おかか 仕込みの完成量" placeholder="例：400g"></td></tr>
-<tr class="group-start"><td rowspan="4">高菜</td><td>仕込みの完成量</td><td class="entry"><input aria-label="高菜 仕込みの完成量" placeholder="例：600g"></td></tr>
-<tr><td>ごま油の購入量・価格・税区分</td><td class="entry"><input aria-label="高菜 ごま油" placeholder="例：400g・498円・税抜"></td></tr>
-<tr><td>一味唐辛子の購入量・価格・税区分</td><td class="entry"><input aria-label="高菜 一味唐辛子" placeholder="例：15g・198円・税抜"></td></tr>
-<tr><td>ほんだしの購入量・価格・税区分</td><td class="entry"><input aria-label="高菜 ほんだし" placeholder="例：60g・248円・税抜"></td></tr>
-</tbody>
-</table></div>
-<p class="note">この画面は見た目の確認用です。入力・保存・共有機能はまだありません。</p>
-</main>
-</body>
-</html>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>おにぎり原価表</title><style>
+body{font:15px/1.5 -apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",sans-serif;color:#222;margin:16px}main{max-width:1200px;margin:auto}h1{font-size:23px}h2{font-size:18px;margin-top:28px}p,small{color:#555}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:650px}th,td{border:1px solid #ccc;padding:7px;text-align:left;vertical-align:top}th{background:#f5f5f5}td.num,th.num{text-align:right;white-space:nowrap}input,select,button{font:inherit;background:white;border:1px solid #aaa;border-radius:0;padding:4px;min-height:30px}input[type=number]{width:85px;text-align:right}input:focus,select:focus{outline:2px solid #285a9f}button,summary{cursor:pointer}summary{font-weight:600;margin:20px 0 8px}.missing-name{color:#b00020}.total{font-weight:bold}.breakdown{min-width:270px}.pending{color:#765500}#status{min-height:1.5em}@media(max-width:600px){body{margin:10px}th,td{padding:5px}}
+</style></head><body><main><h1>おにぎり原価表</h1><p>1個あたり・税込。ご飯は未計算。空欄がある商品は「計算待ち」です。</p><p id="commonNote"></p><div class="scroll"><table><thead><tr><th>商品</th><th>具材の内訳／不足項目</th><th class="num">具材のみ</th><th class="num">資材込み</th></tr></thead><tbody id="results"></tbody></table></div>
+<details><summary>材料価格・仕込み分量を入力する</summary><p>税抜価格は下の税率で税込に換算します。未確認の数値は空欄にしています。</p><p><button id="saveShared" type="button">共有データベースに保存</button> <button id="loadShared" type="button">共有データを再読み込み</button></p><label>食品税率 <input id="foodTax" type="number" min="0" step="0.1"> %</label>　<label>資材税率 <input id="supplyTax" type="number" min="0" step="0.1"> %</label>　<button id="reset" type="button">初期値に戻す</button>　<button id="exportFile" type="button">ファイルに保存</button> <button id="importFile" type="button">ファイルから読み込み</button><input id="importInput" type="file" accept=".json,application/json" hidden>
+<h2>材料の購入価格</h2><div class="scroll"><table><thead><tr><th>材料</th><th class="num">購入量</th><th class="num">価格（円）</th><th>税区分</th></tr></thead><tbody id="ingredients"></tbody></table></div>
+<h2>商品ごとの仕込み</h2><p><small>「仕込み使用量」は材料ごとの量です。「1個分」と「完成量」は同じ単位で入力してください。卵黄は仕込み卵黄数と、おにぎり1個に使う卵黄数で計算します。</small></p><div id="recipes"></div><p id="status" role="status"></p><p><small>入力中はこの端末にも保存されます。「共有データベースに保存」を押すと、スタッフ全員の画面へ反映されます。</small></p></details></main><script>
+const catalog=[
+['海苔','枚',1,17,'in','supply'],['パック','個',1,9,'in','supply'],['シール','枚',1,2,'in','supply'],['卵','個',1,43,'in'],['醤油','g',1150,128,'out'],['ツナ缶','缶',1,178,'out'],['マヨネーズ','g',1000,528,'out'],['明太子','g',450,888,'out'],['昆布','g',110,169,'out'],['鰻','パック',null,1780,'out'],['鰻のタレ','g'],['鶏肉','g'],['豚肉','g'],['豚小間切れ肉','g'],['キムチ','g'],['鮭','匹',null,1398,'out'],['酒','g',null,278,'out'],['みりん','g',null,288,'out'],['オイスターソース','g',null,368,'out'],['砂糖','g',1000,228,'out'],['おろし生姜','g'],['刻み生姜','g'],['おろしにんにく','g'],['刻みにんにく','g'],['塩こしょう','g'],['サラダ油','g'],['薄力粉','g',null,165,'out'],['ごま油','g'],['めんつゆ','g'],['クリームチーズ','g',1360,1980,'out'],['梅かつお','パック',1,168,'out'],['梅ハチミツ','g'],['鰹節','g',100,368,'out'],['ごま高菜','g',500,168,'out'],['一味唐辛子','g'],['ほんだし','g'],['塩','g'],['鶏もも肉','g'],['片栗粉','g'],['白ごま','g'],['牛肉','g'],['カレー粉','g'],['中濃ソース','g'],['フライドオニオン','g'],['梅','パック'],['しそ','枚'],['イカ明太','袋'],['大葉','枚'],['イカの塩辛','g'],['マグロタタキ','g'],['わさび','g'],['エビ天','尾'],['かつおだし','g'],['味噌','g'],['エビ','g'],['白だし','g'],['生ハム','g'],['アボカド','g'],['レモン汁','g'],['ブラックペッパー','g'],['枝豆','g'],['唐辛子','本'],['ネギ','g'],['スライスチーズ','枚'],['ちりめん','g'],['実山椒','粒'],['サーモン','g'],['コチュジャン','g'],['かいわれ','g'],['豚バラ','g'],['白ネギ','g'],['鶏がらスープ','g'],['豆板醤','g'],['グリーンカール','枚'],['パプリカ','g'],['にんじん','g'],['ごぼう','g'],['しめじ','g'],['干し椎茸','g'],['油揚げ','枚'],['和風顆粒だし','g'],['米','合',10,11000,'unknown'],['焼豚','g',100,170,'out'],['醤油（ml）','ml',1000,128,'out'],['みりん（ml）','ml',1000,288,'out'],['ねぎ（購入単位）','単位',1,108,'out']
+];
+// 配列: 商品名, 1個分, 完成量, [材料名, 仕込み使用量]。不明な値は null。
+const recipes=[
+['鰻',25,null,[['鰻',1.5],['鰻のタレ',20]]],
+['肉そぼろ卵黄',1,1,[['仕込み済み卵黄',1],['仕込み済み肉そぼろ',null]]],
+['卵黄',1.5,30,[['卵',30],['醤油',230]]],
+['鮭',18,null,[['鮭',1],['酒',null],['みりん',null]]],
+['メンクリ',22,1066,[['クリームチーズ',350],['明太子',450],['マヨネーズ',225],['醤油',null]]],
+['豚の生姜焼き',25,null,[['豚小間切れ肉',500],['塩こしょう',2],['酒',35],['みりん',50],['おろし生姜',60],['砂糖',6],['醤油',50],['おろしにんにく',4],['刻み生姜',45],['サラダ油',null]]],
+['豚キムチ',25,674,[['豚肉',400],['塩こしょう',null],['薄力粉',2.64,'cc'],['キムチ',280],['刻みにんにく',24],['おろし生姜',12],['ごま油',28],['めんつゆ',24]]],
+['肉そぼろ',20,997,[['鶏肉',1000],['醤油',70],['みりん',90],['酒',55],['オイスターソース',60],['砂糖',60],['おろし生姜',60]]],
+['明太子',18,450,[['明太子',450]]],
+['ツナマヨ',18,849,[['ツナ缶',6],['マヨネーズ',260],['醤油',260*2/110*5]]],
+['梅かつお',18,150,[['梅かつお',1]]],
+['おかか',5,null,[['鰹節',100],['醤油',81],['みりん',50],['酒',30],['砂糖',38]]],
+['高菜',15,null,[['ごま高菜',500],['ごま油',35],['一味唐辛子',1.25],['ほんだし',3],['砂糖',30],['醤油',30],['鰹節',6]]],
+['昆布',18,110,[['昆布',110]]],
+['梅ハチ',18,null,[['梅ハチミツ',null]]],
+['イカ明太',null,null,[['イカ明太',1],['明太子',35],['大葉',3]]],
+['炊き込み',120,null,[['米',3],['にんじん',166],['ごぼう',90],['しめじ',150],['干し椎茸',20],['油揚げ',1.5],['鶏もも肉',250],['ごま油',12],['醤油',55],['酒',45],['みりん',45],['砂糖',27],['和風顆粒だし',5]]],
+['照り焼きチキン',null,null,[['鶏もも肉',1000],['片栗粉',null],['サラダ油',null],['酒',60],['砂糖',42],['みりん',120],['醤油',135],['白ごま',null]]],
+['すき焼き',25,null,[['牛肉',500],['醤油',60],['酒',40],['砂糖',30]]],
+['カレーそぼろ',20,null,[['鶏肉',1000],['砂糖',25],['醤油',100],['中濃ソース',50],['カレー粉',50],['フライドオニオン',100],['塩',15]]],
+['そぼろ梅しそ',20,null,[['鶏肉',1000],['醤油',70],['みりん',90],['酒',55],['オイスターソース',60],['砂糖',60],['おろし生姜',60],['梅',1],['しそ',40]]],
+['イカの塩辛',25,null,[['イカの塩辛',300],['ごま油',15],['おろしにんにく',27],['一味唐辛子',null]]],
+['ネギトロ',20,null,[['マグロタタキ',250],['わさび',16]]],
+['エビ天むす',null,null,[['エビ天',3],['めんつゆ',null],['醤油',null],['砂糖',null],['かつおだし',null],['ほんだし',null]]],
+['味噌ぶた',25,null,[['豚小間切れ肉',500],['味噌',75],['酒',25],['砂糖',15],['みりん',25],['ごま油',6],['おろしにんにく',6],['おろし生姜',4]]],
+['エビマヨ',null,null,[['エビ',300],['片栗粉',70],['サラダ油',45],['酒',15],['塩',4],['マヨネーズ',120],['白だし',20],['おろしにんにく',4]]],
+['サラダ牛カルビ',null,null,[['牛肉',500],['醤油',40],['砂糖',40],['酒',40],['おろしにんにく',25],['おろし生姜',25],['オイスターソース',25],['豆板醤',15],['グリーンカール',null],['パプリカ',null]]],
+['えびアボカド',25,null,[['エビ',200],['アボカド',200],['レモン汁',20],['マヨネーズ',80],['生ハム',null],['ブラックペッパー',null]]],
+['枝豆ペペロンチーノ',null,null,[['枝豆',500],['刻みにんにく',25],['唐辛子',5],['サラダ油',75],['ブラックペッパー',null]]],
+['おかかチーズマヨ',15,null,[['鰹節',null],['ネギ',60],['マヨネーズ',135],['醤油',30],['スライスチーズ',null]]],
+['ちりめん山椒',null,null,[['ちりめん',250],['酒',50],['醤油',100],['みりん',20],['砂糖',25],['実山椒',null]]],
+['サーモンユッケ',null,null,[['サーモン',1000],['醤油',null],['みりん',null],['ごま油',null],['コチュジャン',50],['おろしにんにく',25],['かいわれ',null],['卵',null]]],
+['ネギ塩豚レモン',null,null,[['豚バラ',500],['白ネギ',200],['ごま油',null],['塩',8],['酒',8],['レモン汁',8],['おろしにんにく',8],['鶏がらスープ',17],['片栗粉',23]]],
+['明太マヨ',null,null,[['明太子',null],['マヨネーズ',null]]],
+['チャーシューマヨ',1,25,[['焼豚',500],['マヨネーズ',80],['醤油（ml）',60],['みりん（ml）',60],['砂糖',36],['ねぎ（購入単位）',0.5]]]
+];
+// 期間限定の仕込みメモ分は、保存値を残したまま画面から一時的に隠す。
+const limitedNames=new Set(recipes.slice(recipes.findIndex(([name])=>name==='梅ハチ'),recipes.findIndex(([name])=>name==='チャーシューマヨ')).map(([name])=>name));
+const common=['海苔','パック','シール'];
+const visibleIngredients=new Set([...common,...recipes.filter(([name])=>!limitedNames.has(name)).flatMap(([, , ,items])=>items.map(([name])=>name))]);
+const storageKey='oyakoko-cost-sheet-v2', hadV2=!!localStorage.getItem(storageKey);let saved={};try{saved=JSON.parse(localStorage.getItem(storageKey))||{}}catch{}let old={};try{old=JSON.parse(localStorage.getItem('oyakoko-cost-sheet-v1'))||{}}catch{}
+// 梅かつおは1パック168円、1パック使用、完成量150gとして一度だけ補完する。
+if(!saved.umeKatsuoPackV1){if(saved.i30q===''||saved.i30q==null)saved.i30q='1';if(saved.r10y===''||saved.r10y==null)saved.r10y='150';if(saved.r10m0===''||saved.r10m0==null)saved.r10m0='1';saved.umeKatsuoPackV1=true;try{localStorage.setItem(storageKey,JSON.stringify(saved))}catch{}}
+// オイスターソースは300g入りとして一度だけ補完する。
+if(!saved.oyster300gV1){if(saved.i18q===''||saved.i18q==null)saved.i18q='300';saved.oyster300gV1=true;try{localStorage.setItem(storageKey,JSON.stringify(saved))}catch{}}
+// 旧版の焼豚（1個254円）を新しい重量単価へ一度だけ切り替える。
+if(!saved.chashuWeightPriceV1){const key='r'+recipes.findIndex(([name])=>name==='チャーシューマヨ')+'m0';Object.assign(saved,{i82q:'100',i82p:'170',i82t:'out',[key]:'500',chashuWeightPriceV1:true});try{localStorage.setItem(storageKey,JSON.stringify(saved))}catch{}}
+if(!saved.chashuTaxOutV1){saved.i82t='out';saved.chashuTaxOutV1=true;try{localStorage.setItem(storageKey,JSON.stringify(saved))}catch{}}
+// 豚キムチは豚肉400gで仕込んだ実測条件に合わせ、元配合の0.8倍を一度だけ補完する。
+if(!saved.porkKimchi400gV1){for(const [key,value] of Object.entries({r6m2:'2.64',r6m3:'280',r6m4:'24',r6m5:'12',r6m6:'28',r6m7:'24'})){if(saved[key]===''||saved[key]==null)saved[key]=value}saved.porkKimchi400gV1=true;try{localStorage.setItem(storageKey,JSON.stringify(saved))}catch{}}
+function initial(key,fallback){if((key==='r1p'||key==='r1y')&&saved[key]==='')return 1;if(key==='r2y'&&Number(saved[key])===20)return 30;if(key==='r2p'&&Number(saved[key])===1)return 1.5;if(Object.hasOwn(saved,key))return saved[key];return fallback??''}
+function input(key,number,placeholder=''){const el=document.createElement('input');el.dataset.key=key;el.setAttribute('aria-label',key);el.type='number';el.min='0';el.step=number?'0.001':'any';el.placeholder=placeholder;el.value=initial(key,number);return el}
+function cell(parent,content,cls=''){const td=document.createElement('td');td.className=cls;if(typeof content==='string')td.textContent=content;else td.append(content);parent.append(td);return td}
+const ingredientRows=new Map();catalog.forEach((item,i)=>{const [name,unit,qty,price,tax]=item,key='i'+i,tr=document.createElement('tr');tr.hidden=!visibleIngredients.has(name);cell(tr,name);const q=cell(tr,input(key+'q',qty),'num');q.append(' '+unit);const p=cell(tr,input(key+'p',price),'num');p.append(' 円');const select=document.createElement('select');select.dataset.key=key+'t';for(const [v,label] of [['unknown','未確認'],['out','税抜'],['in','税込']]){const op=document.createElement('option');op.value=v;op.textContent=label;select.append(op)}select.value=initial(key+'t',tax||'unknown');cell(tr,select);document.getElementById('ingredients').append(tr);ingredientRows.set(name,{key,unit})});
+const recipeKeys=[],recipeSummaries=[];recipes.forEach((recipe,i)=>{const [name,portion,yieldQty,items]=recipe,key='r'+i,details=document.createElement('details');const summary=document.createElement('summary');summary.textContent=name;details.append(summary);details.hidden=limitedNames.has(name);const wrap=document.createElement('div');wrap.className='scroll';const table=document.createElement('table');table.innerHTML='<thead><tr><th>項目</th><th class="num">量</th></tr></thead>';const body=document.createElement('tbody');const unit=['卵黄','肉そぼろ卵黄','チャーシューマヨ'].includes(name)?'個':'g';for(const [label,suffix,value] of [['1個分',['卵黄','肉そぼろ卵黄','チャーシューマヨ'].includes(name)?'個':'g',portion],['完成量',unit,yieldQty]]){const row=document.createElement('tr');cell(row,name==='卵黄'?(label==='完成量'?'仕込み卵黄数':'おにぎり1個分の卵黄'):label);const td=cell(row,input(key+(label==='完成量'?'y':'p'),value),'num');td.append(' '+suffix);body.append(row)}items.forEach(([ingredient,amount,itemUnit],j)=>{const row=document.createElement('tr');cell(row,ingredient);const td=cell(row,input(name==='肉そぼろ卵黄'?key+'component'+j:key+'m'+j,amount),'num');td.append(' '+(itemUnit??ingredientRows.get(ingredient)?.unit??(ingredient==='仕込み済み卵黄'?'個':'g')));body.append(row)});table.append(body);wrap.append(table);details.append(wrap);document.getElementById('recipes').append(details);recipeKeys.push(key);recipeSummaries.push(summary)});
+const foodTax=document.getElementById('foodTax'),supplyTax=document.getElementById('supplyTax');foodTax.dataset.key='foodTax';supplyTax.dataset.key='supplyTax';foodTax.value=initial('foodTax',old.tax??8);supplyTax.value=initial('supplyTax',old.packTaxRate??10);
+// 旧版の入力を初回だけ引き継ぐ。新しい空欄は推測で埋めない。
+if(!hadV2&&Object.keys(old).length){const mapping={eggPrice:'i3p',eggTax:'i3t',soyPrice:'i4p',soyTax:'i4t',soyWeight:'i4q',tunaPrice:'i5p',tunaTax:'i5t',mayoPrice:'i6p',mayoTax:'i6t',mentaikoWeight:'i7q',mentaikoPrice:'i7p',mentaikoTax:'i7t',kombuWeight:'i8q',kombuPrice:'i8p',kombuTax:'i8t',noriPrice:'i0p',packPrice:'i1p',stickerPrice:'i2p',eggBatch:'r2m0',eggSoy:'r2m1',tunaCans:'r9m0',tunaMayo:'r9m1',tunaYield:'r9y',tunaPortion:'r9p',mentaikoPortion:'r8p',kombuPortion:'r13p'};for(const [a,b] of Object.entries(mapping)){const el=document.querySelector('[data-key="'+b+'"]');if(el&&old[a]!==undefined)el.value=old[a]}}
+function val(key){const el=document.querySelector('[data-key="'+key+'"]');if(!el||el.value==='')return null;const n=Number(el.value);return Number.isFinite(n)&&n>=0?n:null}
+function price(name){if(name==='仕込み済み卵黄'){const eggs=val('r2m0'),soy=val('r2m1'),eggPrice=price('卵'),soyPrice=price('醤油');return eggs>0&&soy!==null&&eggPrice!==null&&soyPrice!==null?(eggs*eggPrice+soy*soyPrice)/eggs:null}if(name==='仕込み済み肉そぼろ'){const i=recipes.findIndex(([recipeName])=>recipeName==='肉そぼろ'),yieldQty=val('r'+i+'y');if(!yieldQty||yieldQty<=0)return null;let total=0;for(let j=0;j<recipes[i][3].length;j++){const amount=val('r'+i+'m'+j),unitPrice=price(recipes[i][3][j][0]);if(amount===null||unitPrice===null)return null;total+=amount*unitPrice}return total/yieldQty}const {key}=ingredientRows.get(name),q=val(key+'q'),p=val(key+'p'),tax=document.querySelector('[data-key="'+key+'t"]').value;if(q===null||q<=0||p===null||tax==='unknown')return null;const rate=Number((catalog.find(x=>x[0]===name)[5]==='supply'?supplyTax:foodTax).value);if(!Number.isFinite(rate)||rate<0)return null;return p*(tax==='out'?1+rate/100:1)/q}
+function fmt(n){return new Intl.NumberFormat('ja-JP',{minimumFractionDigits:1,maximumFractionDigits:1}).format(n)+'円'}
+function render(){
+ const commonPrices=common.map(name=>[name,price(name)]);
+ document.getElementById('commonNote').textContent='共通資材（1個分）：'+commonPrices.map(([name,n])=>name+' '+(n===null?'未入力':fmt(n))).join(' ＋ ')+(commonPrices.every(([,n])=>n!==null)?' ＝ '+fmt(commonPrices.reduce((sum,[,n])=>sum+n,0)):'');
+ const tbody=document.getElementById('results');tbody.replaceChildren();
+ recipes.forEach(([name,,,items],i)=>{
+  if(limitedNames.has(name))return;
+  const key=recipeKeys[i],portion=val(key+'p'),yieldQty=val(key+'y'),missing=[],parts=[];
+  if(portion===null||portion<=0)missing.push('1個分');if(yieldQty===null||yieldQty<=0)missing.push('完成量');
+  items.forEach(([ingredient],j)=>{const amount=val(name==='肉そぼろ卵黄'?key+'component'+j:key+'m'+j),unitPrice=price(ingredient);if(amount===null)missing.push(ingredient+'の使用量');if(unitPrice===null)missing.push(ingredient.startsWith('仕込み済み')?ingredient+'の原価':ingredient+'の購入量・価格・税区分');if(amount!==null&&unitPrice!==null&&portion!==null&&yieldQty>0)parts.push([ingredient,amount*unitPrice*portion/yieldQty])});
+  recipeSummaries[i].classList.toggle('missing-name',missing.length>0);
+  const row=document.createElement('tr');cell(row,name);
+  if(missing.length){cell(row,'不足：'+[...new Set(missing)].join('、'),'breakdown pending');cell(row,'計算待ち','num pending');cell(row,'計算待ち','num pending')}
+  else{const material=parts.reduce((sum,[,n])=>sum+n,0);cell(row,parts.map(([label,n])=>label+' '+fmt(n)).join(' ＋ '),'breakdown');cell(row,fmt(material),'num total');cell(row,commonPrices.every(([,n])=>n!==null)?fmt(material+commonPrices.reduce((sum,[,n])=>sum+n,0)):'資材の価格待ち','num total')}
+  tbody.append(row)
+ })
+}
+function save(){const data={};document.querySelectorAll('[data-key]').forEach(el=>data[el.dataset.key]=el.value);try{localStorage.setItem(storageKey,JSON.stringify(data));document.getElementById('status').textContent='この端末に保存しました。'}catch{document.getElementById('status').textContent='保存できませんでした。'}render()}
+document.querySelectorAll('[data-key]').forEach(el=>el.addEventListener('input',save));document.getElementById('reset').addEventListener('click',()=>{localStorage.setItem(storageKey,'{}');location.reload()});render();
+function collect(){const data={};document.querySelectorAll('[data-key]').forEach(el=>data[el.dataset.key]=el.value);return data}
+document.getElementById('exportFile').addEventListener('click',async()=>{const stamp=new Date().toISOString().slice(0,10),name='原価データ_'+stamp+'.json',text=JSON.stringify({app:'oyakoko-cost-sheet',version:2,savedAt:new Date().toISOString(),data:collect()},null,2),status=document.getElementById('status');try{if(window.showSaveFilePicker){const h=await window.showSaveFilePicker({suggestedName:name,types:[{description:'JSON',accept:{'application/json':['.json']}}]});const w=await h.createWritable();await w.write(text);await w.close();status.textContent='ファイルに保存しました：'+h.name;return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;a.click();URL.revokeObjectURL(a.href);status.textContent='ダウンロードに保存しました：'+name}catch(e){if(e&&e.name!=='AbortError')status.textContent='ファイルに保存できませんでした。'}});
+document.getElementById('importFile').addEventListener('click',()=>document.getElementById('importInput').click());
+document.getElementById('importInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const json=JSON.parse(await f.text()),data=json&&json.data&&typeof json.data==='object'?json.data:json;if(!data||typeof data!=='object'||Array.isArray(data))throw 0;if(!confirm('いまの入力内容をファイルの内容で置き換えます。よろしいですか？'))return;localStorage.setItem(storageKey,JSON.stringify(data));location.reload()}catch{document.getElementById('status').textContent='読み込めませんでした。保存したJSONファイルを選んでください。'}finally{e.target.value=''}});
+async function loadSharedData(showStatus=true){const status=document.getElementById('status');try{const response=await fetch('/api/data',{cache:'no-store'});if(!response.ok)throw 0;const json=await response.json(),data=json.data?.cost;if(!data)return;if(showStatus&&!confirm('共有データで現在の入力を更新します。よろしいですか？'))return;for(const [key,value] of Object.entries(data)){const el=document.querySelector('[data-key="'+CSS.escape(key)+'"]');if(el)el.value=value}localStorage.setItem(storageKey,JSON.stringify(data));render();status.textContent='共有データを読み込みました。'+(json.updatedAt?' 更新：'+new Date(json.updatedAt).toLocaleString('ja-JP'):'')}catch{if(showStatus)status.textContent='共有データを読み込めませんでした。'}}
+async function saveSharedData(){const status=document.getElementById('status'),pin=prompt('スタッフ用の保存PINを入力してください',sessionStorage.getItem('oyakoko-edit-pin')||'');if(pin===null)return;status.textContent='共有データベースへ保存中…';try{const response=await fetch('/api/data',{method:'PUT',headers:{'content-type':'application/json','x-edit-pin':pin},body:JSON.stringify({section:'cost',data:collect()})}),json=await response.json();if(!response.ok)throw new Error(json.error||'保存できませんでした');sessionStorage.setItem('oyakoko-edit-pin',pin);status.textContent='共有データベースに保存しました。';}catch(error){status.textContent=error.message||'共有データベースに保存できませんでした。'}}
+document.getElementById('saveShared').addEventListener('click',saveSharedData);document.getElementById('loadShared').addEventListener('click',()=>loadSharedData(true));if(location.protocol==='https:')loadSharedData(false);
+</script></body></html>

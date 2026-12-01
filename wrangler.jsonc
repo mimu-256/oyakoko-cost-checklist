@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "oyakoko-cost-checklist",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "oyakoko-cost-checklist",
+      "database_id": "a35f0f27-8ea6-41a4-bba3-daf701ec3197"
+    }
+  ]
+}
