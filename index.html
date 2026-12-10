@@ -7,9 +7,10 @@ body{font:15px/1.5 -apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",
 const catalog=[
 ['海苔','枚',1,17,'in','supply'],['パック','個',1,9,'in','supply'],['シール','枚',1,2,'in','supply'],['卵','個',1,43,'in'],['醤油','g',1150,128,'out'],['ツナ缶','缶',1,178,'out'],['マヨネーズ','g',1000,528,'out'],['明太子','g',450,888,'out'],['昆布','g',110,169,'out'],['鰻','パック',null,1780,'out'],['鰻のタレ','g'],['鶏肉','g'],['豚肉','g'],['豚小間切れ肉','g'],['キムチ','g'],['鮭','匹',null,1398,'out'],['酒','g',null,278,'out'],['みりん','g',null,288,'out'],['オイスターソース','g',null,368,'out'],['砂糖','g',1000,228,'out'],['おろし生姜','g'],['刻み生姜','g'],['おろしにんにく','g'],['刻みにんにく','g'],['塩こしょう','g'],['サラダ油','g'],['薄力粉','g',null,165,'out'],['ごま油','g'],['めんつゆ','g'],['クリームチーズ','g',1360,1980,'out'],['梅かつお','パック',1,168,'out'],['梅ハチミツ','g'],['鰹節','g',100,368,'out'],['ごま高菜','g',500,168,'out'],['一味唐辛子','g'],['ほんだし','g'],['塩','g'],['鶏もも肉','g'],['片栗粉','g'],['白ごま','g'],['牛肉','g'],['カレー粉','g'],['中濃ソース','g'],['フライドオニオン','g'],['梅','パック'],['しそ','枚'],['イカ明太','袋'],['大葉','枚'],['イカの塩辛','g'],['マグロタタキ','g'],['わさび','g'],['エビ天','尾'],['かつおだし','g'],['味噌','g'],['エビ','g'],['白だし','g'],['生ハム','g'],['アボカド','g'],['レモン汁','g'],['ブラックペッパー','g'],['枝豆','g'],['唐辛子','本'],['ネギ','g'],['スライスチーズ','枚'],['ちりめん','g'],['実山椒','粒'],['サーモン','g'],['コチュジャン','g'],['かいわれ','g'],['豚バラ','g'],['白ネギ','g'],['鶏がらスープ','g'],['豆板醤','g'],['グリーンカール','枚'],['パプリカ','g'],['にんじん','g'],['ごぼう','g'],['しめじ','g'],['干し椎茸','g'],['油揚げ','枚'],['和風顆粒だし','g'],['米','合',10,11000,'unknown'],['焼豚','g',100,170,'out'],['醤油（ml）','ml',1000,128,'out'],['みりん（ml）','ml',1000,288,'out'],['ねぎ（購入単位）','単位',1,108,'out']
 ];
+catalog.find(([name])=>name==='鰻')[1]='匹';
 // 配列: 商品名, 1個分, 完成量, [材料名, 仕込み使用量]。不明な値は null。
 const recipes=[
-['鰻',25,null,[['鰻',1.5],['鰻のタレ',20]]],
+['鰻',25,null,[['鰻',1],['鰻のタレ',20]]],
 ['肉そぼろ卵黄',1,1,[['仕込み済み卵黄',1],['仕込み済み肉そぼろ',null]]],
 ['卵黄',1.5,30,[['卵',30],['醤油',230]]],
 ['鮭',18,null,[['鮭',1],['酒',null],['みりん',null]]],
@@ -54,6 +55,8 @@ const storageKey='oyakoko-cost-sheet-v2', hadV2=!!localStorage.getItem(storageKe
 if(!saved.umeKatsuoPackV1){if(saved.i30q===''||saved.i30q==null)saved.i30q='1';if(saved.r10y===''||saved.r10y==null)saved.r10y='150';if(saved.r10m0===''||saved.r10m0==null)saved.r10m0='1';saved.umeKatsuoPackV1=true;try{localStorage.setItem(storageKey,JSON.stringify(saved))}catch{}}
 // オイスターソースは300g入りとして一度だけ補完する。
 if(!saved.oyster300gV1){if(saved.i18q===''||saved.i18q==null)saved.i18q='300';saved.oyster300gV1=true;try{localStorage.setItem(storageKey,JSON.stringify(saved))}catch{}}
+// 鰻は1回につき1匹、タレ20gとして一度だけ補完する。
+if(!saved.unagiOneFishV1){if(saved.r0m0===''||saved.r0m0==null||Number(saved.r0m0)===1.5)saved.r0m0='1';saved.unagiOneFishV1=true;try{localStorage.setItem(storageKey,JSON.stringify(saved))}catch{}}
 // 旧版の焼豚（1個254円）を新しい重量単価へ一度だけ切り替える。
 if(!saved.chashuWeightPriceV1){const key='r'+recipes.findIndex(([name])=>name==='チャーシューマヨ')+'m0';Object.assign(saved,{i82q:'100',i82p:'170',i82t:'out',[key]:'500',chashuWeightPriceV1:true});try{localStorage.setItem(storageKey,JSON.stringify(saved))}catch{}}
 if(!saved.chashuTaxOutV1){saved.i82t='out';saved.chashuTaxOutV1=true;try{localStorage.setItem(storageKey,JSON.stringify(saved))}catch{}}
