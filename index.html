@@ -10,7 +10,7 @@ const catalog=[
 catalog.find(([name])=>name==='鰻')[1]='匹';
 // 配列: 商品名, 1個分, 完成量, [材料名, 仕込み使用量]。不明な値は null。
 const recipes=[
-['鰻',25,null,[['鰻',1],['鰻のタレ',20]]],
+['鰻',25,200,[['鰻',1],['鰻のタレ',20]]],
 ['肉そぼろ卵黄',1,1,[['仕込み済み卵黄',1],['仕込み済み肉そぼろ',null]]],
 ['卵黄',1.5,30,[['卵',30],['醤油',230]]],
 ['鮭',18,null,[['鮭',1],['酒',null],['みりん',null]]],
@@ -57,6 +57,8 @@ if(!saved.umeKatsuoPackV1){if(saved.i30q===''||saved.i30q==null)saved.i30q='1';i
 if(!saved.oyster300gV1){if(saved.i18q===''||saved.i18q==null)saved.i18q='300';saved.oyster300gV1=true;try{localStorage.setItem(storageKey,JSON.stringify(saved))}catch{}}
 // 鰻は1回につき1匹、タレ20gとして一度だけ補完する。
 if(!saved.unagiOneFishV1){if(saved.r0m0===''||saved.r0m0==null||Number(saved.r0m0)===1.5)saved.r0m0='1';saved.unagiOneFishV1=true;try{localStorage.setItem(storageKey,JSON.stringify(saved))}catch{}}
+// 鰻は減量なしとして、1匹180gとタレ20gの合計200gを完成量にする。
+if(!saved.unagiYield200gV1){if(saved.r0y===''||saved.r0y==null)saved.r0y='200';saved.unagiYield200gV1=true;try{localStorage.setItem(storageKey,JSON.stringify(saved))}catch{}}
 // 旧版の焼豚（1個254円）を新しい重量単価へ一度だけ切り替える。
 if(!saved.chashuWeightPriceV1){const key='r'+recipes.findIndex(([name])=>name==='チャーシューマヨ')+'m0';Object.assign(saved,{i82q:'100',i82p:'170',i82t:'out',[key]:'500',chashuWeightPriceV1:true});try{localStorage.setItem(storageKey,JSON.stringify(saved))}catch{}}
 if(!saved.chashuTaxOutV1){saved.i82t='out';saved.chashuTaxOutV1=true;try{localStorage.setItem(storageKey,JSON.stringify(saved))}catch{}}
