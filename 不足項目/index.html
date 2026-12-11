@@ -33,6 +33,7 @@ tr.group-start td{border-top:2px solid #777}
 <h1>原価計算の不足項目</h1>
 <p class="summary">現在、5商品に未確認項目があります。</p>
 <p><button id="saveShared" type="button">共有データベースに保存</button> <button id="loadShared" type="button">共有データを再読み込み</button></p>
+<p id="status" class="note" role="status">共有データを確認しています…</p>
 <div class="scroll"><table>
 <thead><tr><th>商品</th><th>材料・項目</th><th class="number">使用量／完成量</th><th class="number">購入量</th><th class="number">価格（円）</th><th class="tax">税区分</th></tr></thead>
 <tbody>
@@ -60,7 +61,7 @@ tr.group-start td{border-top:2px solid #777}
 <tr><td>ほんだし</td><td class="dash">―</td><td class="entry"><label class="amount"><input type="number" aria-label="ほんだしの購入量"><span>g</span></label></td><td class="entry"><input type="number" aria-label="ほんだしの価格"></td><td class="entry"><select aria-label="ほんだしの税区分"><option selected>未確認</option><option>税抜</option><option>税込</option></select></td></tr>
 </tbody>
 </table></div>
-<p id="status" class="note" role="status">入力中はこの端末にも保存されます。保存ボタンを押すとスタッフ全員へ反映されます。</p>
+<p class="note">入力中はこの端末にも保存されます。保存ボタンを押すとスタッフ全員へ反映されます。</p>
 </main>
 <script>
 document.querySelectorAll('select').forEach(select=>select.value='税抜');
@@ -72,7 +73,7 @@ function collect(){const data={};document.querySelectorAll('[data-key]').forEach
 function apply(data){for(const [key,value] of Object.entries(data||{})){const el=document.querySelector('[data-key="'+CSS.escape(key)+'"]');if(el)el.value=el.tagName==='SELECT'?(codeToTax[value]||'税抜'):value}}
 try{const local=JSON.parse(localStorage.getItem(storageKey))||{};apply(local)}catch{}
 document.querySelectorAll('[data-key]').forEach(el=>el.addEventListener('input',()=>{let local={};try{local=JSON.parse(localStorage.getItem(storageKey))||{}}catch{}localStorage.setItem(storageKey,JSON.stringify({...local,...collect()}))}));
-async function loadShared(showStatus=true){const status=document.getElementById('status');try{const response=await fetch('/api/data',{cache:'no-store'});if(!response.ok)throw 0;const json=await response.json(),data=json.data?.cost||{};if(showStatus&&!confirm('共有データで現在の入力を更新します。よろしいですか？'))return;apply(data);localStorage.setItem(storageKey,JSON.stringify(data));status.textContent='共有データを読み込みました。'+(json.updatedAt?' 更新：'+new Date(json.updatedAt).toLocaleString('ja-JP'):'')}catch{if(showStatus)status.textContent='共有データを読み込めませんでした。'}}
+async function loadShared(showStatus=true){const status=document.getElementById('status');status.textContent='共有データを読み込み中…';try{const response=await fetch('/api/data',{cache:'no-store'});if(!response.ok)throw 0;const json=await response.json(),data=json.data?.cost||{};if(showStatus&&!confirm('共有データで現在の入力を更新します。よろしいですか？')){status.textContent='読み込みをキャンセルしました。';return}apply(data);localStorage.setItem(storageKey,JSON.stringify(data));status.textContent='共有データを読み込みました。'+(json.updatedAt?' 更新：'+new Date(json.updatedAt).toLocaleString('ja-JP'):'')}catch{status.textContent='共有データを読み込めませんでした。'}}
 async function saveShared(){const status=document.getElementById('status'),pin=prompt('PINを入力してください',sessionStorage.getItem('oyakoko-edit-pin')||'');if(pin===null)return;status.textContent='共有データベースへ保存中…';try{const response=await fetch('/api/data',{method:'PUT',headers:{'content-type':'application/json','x-edit-pin':pin},body:JSON.stringify({section:'cost',data:collect(),merge:true})}),json=await response.json();if(!response.ok)throw new Error(json.error||'保存できませんでした');sessionStorage.setItem('oyakoko-edit-pin',pin);status.textContent='共有データベースに保存しました。'}catch(error){status.textContent=error.message||'共有データベースに保存できませんでした。'}}
 document.getElementById('saveShared').addEventListener('click',saveShared);document.getElementById('loadShared').addEventListener('click',()=>loadShared(true));if(location.protocol==='https:')loadShared(false);
 </script>
