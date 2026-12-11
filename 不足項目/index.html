@@ -31,15 +31,11 @@ tr.group-start td{border-top:2px solid #777}
 <body>
 <main>
 <h1>原価計算の不足項目</h1>
-<p class="summary">現在、6商品に未確認項目があります。</p>
+<p class="summary">現在、5商品に未確認項目があります。</p>
 <p><button id="saveShared" type="button">共有データベースに保存</button> <button id="loadShared" type="button">共有データを再読み込み</button></p>
 <div class="scroll"><table>
 <thead><tr><th>商品</th><th>材料・項目</th><th class="number">使用量／完成量</th><th class="number">購入量</th><th class="number">価格（円）</th><th class="tax">税区分</th></tr></thead>
 <tbody>
-<tr class="group-start"><td rowspan="3">鰻</td><td>仕込みの完成量</td><td class="entry"><label class="amount"><input type="number" aria-label="鰻 仕込みの完成量"><span>g</span></label></td><td class="dash">―</td><td class="dash">―</td><td class="dash">―</td></tr>
-<tr><td>鰻</td><td class="dash">―</td><td class="entry"><label class="amount"><input type="number" step="0.1" aria-label="鰻の購入量"><span>匹</span></label></td><td class="entry"><input type="number" value="1780" aria-label="鰻の価格"></td><td class="entry"><select aria-label="鰻の税区分"><option>未確認</option><option selected>税抜</option><option>税込</option></select></td></tr>
-<tr><td>鰻のタレ</td><td class="dash">―</td><td class="entry"><label class="amount"><input type="number" aria-label="鰻のタレの購入量"><span>g</span></label></td><td class="entry"><input type="number" aria-label="鰻のタレの価格"></td><td class="entry"><select aria-label="鰻のタレの税区分"><option selected>未確認</option><option>税抜</option><option>税込</option></select></td></tr>
-
 <tr class="group-start"><td rowspan="7">豚の生姜焼き</td><td>仕込みの完成量</td><td class="entry"><label class="amount"><input type="number" aria-label="生姜焼き 仕込みの完成量"><span>g</span></label></td><td class="dash">―</td><td class="dash">―</td><td class="dash">―</td></tr>
 <tr><td>豚小間切れ肉</td><td class="dash">―</td><td class="entry"><label class="amount"><input type="number" value="100" readonly aria-label="豚小間切れ肉の購入量"><span>g</span></label></td><td class="entry"><input type="number" aria-label="豚小間切れ肉の価格"></td><td class="entry"><select aria-label="豚小間切れ肉の税区分"><option selected>未確認</option><option>税抜</option><option>税込</option></select></td></tr>
 <tr><td>塩こしょう</td><td class="dash">―</td><td class="entry"><label class="amount"><input type="number" aria-label="生姜焼き 塩こしょうの購入量"><span>g</span></label></td><td class="entry"><input type="number" aria-label="生姜焼き 塩こしょうの価格"></td><td class="entry"><select aria-label="生姜焼き 塩こしょうの税区分"><option selected>未確認</option><option>税抜</option><option>税込</option></select></td></tr>
